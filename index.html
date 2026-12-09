@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشاوراملاک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn', Tahoma, sans-serif; }
+  body {
+    background:#e9edf2;
+    display:flex; justify-content:center; padding:24px 0;
+    min-height:100vh;
+  }
+  .phone {
+    width:390px; background:#fff; border-radius:28px; overflow:hidden;
+    box-shadow:0 20px 60px rgba(15,35,70,.18);
+    position:relative;
+  }
+
+  /* هدر */
+  .header {
+    background:linear-gradient(135deg,#0f3d6e,#1d6fa5);
+    color:#fff; padding:22px 20px 26px; position:relative;
+  }
+  .header::after {
+    content:""; position:absolute; inset:auto 0 -1px 0; height:24px;
+    background:#fff; border-radius:24px 24px 0 0;
+  }
+  .brand { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .logo {
+    width:42px; height:42px; border-radius:12px;
+    background:#fff; color:#0f3d6e; font-weight:800; font-size:20px;
+    display:grid; place-items:center;
+  }
+  .brand h1 { font-size:16px; font-weight:800; }
+  .brand p { font-size:11px; opacity:.85; margin-top:2px; }
+  .cta-row { display:flex; gap:8px; margin-top:16px; }
+  .btn {
+    flex:1; text-align:center; padding:11px 10px; border-radius:10px;
+    font-size:13px; font-weight:700; border:none; cursor:pointer;
+  }
+  .btn-light { background:#fff; color:#0f3d6e; }
+  .btn-outline { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.5); }
+
+  /* جست‌وجو */
+  .search {
+    margin:0 20px; background:#fff; border:1px solid #e3e8ee;
+    border-radius:14px; padding:12px; display:flex; gap:6px;
+    box-shadow:0 6px 18px rgba(15,35,70,.06);
+    position:relative; z-index:2; top:-14px;
+  }
+  .search select, .search input {
+    flex:1; border:1px solid #e3e8ee; border-radius:8px;
+    padding:8px 6px; font-size:11px; color:#3a4a5c; background:#f8fafc;
+    font-family:inherit;
+  }
+
+  /* لیست املاک */
+  .section-title {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:6px 20px 10px;
+  }
+  .section-title h2 { font-size:14px; font-weight:800; color:#0f3d6e; }
+  .section-title span { font-size:11px; color:#7a8aa0; }
+
+  .cards { padding:0 20px 8px; display:flex; flex-direction:column; gap:12px; }
+
+  .card {
+    border:1px solid #e8edf3; border-radius:16px; overflow:hidden;
+    background:#fff; box-shadow:0 4px 14px rgba(15,35,70,.05);
+    display:flex;
+  }
+  .thumb {
+    width:110px; min-height:110px; flex-shrink:0;
+    display:grid; place-items:center; font-size:34px;
+  }
+  .thumb.a { background:linear-gradient(135deg,#c9e4ff,#8fb8e0); }
+  .thumb.b { background:linear-gradient(135deg,#d4f5e4,#8fd8b2); }
+  .thumb.c { background:linear-gradient(135deg,#ffe0c9,#f0b78f); }
+
+  .info { padding:12px; flex:1; display:flex; flex-direction:column; }
+  .info h3 { font-size:13px; font-weight:700; color:#0f2a48; margin-bottom:4px; }
+  .meta { font-size:11px; color:#7a8aa0; margin-bottom:6px; }
+  .price { font-size:13px; font-weight:800; color:#1d6fa5; margin-top:auto; margin-bottom:8px; }
+  .card-cta {
+    background:#eef6fd; color:#1d6fa5; border:none; border-radius:8px;
+    padding:7px; font-size:11px; font-weight:700; cursor:pointer;
+    font-family:inherit;
+  }
+
+  /* فرم */
+  .form-wrap {
+    margin:16px 20px 0; background:#f6f9fc; border:1px dashed #c9d6e4;
+    border-radius:16px; padding:16px;
+  }
+  .form-wrap h3 { font-size:13px; font-weight:800; color:#0f3d6e; margin-bottom:10px; }
+  .form-wrap label { display:block; font-size:11px; color:#5a6b80; margin:8px 0 4px; }
+  .form-wrap input, .form-wrap select {
+    width:100%; padding:9px 10px; border:1px solid #dbe4ee; border-radius:8px;
+    font-size:12px; font-family:inherit; background:#fff; color:#2a3a4d;
+  }
+  .submit-btn {
+    width:100%; margin-top:12px; padding:11px; border:none; border-radius:10px;
+    background:#1d6fa5; color:#fff; font-weight:700; font-size:13px;
+    font-family:inherit; cursor:pointer;
+  }
+
+  /* فوتر */
+  .footer {
+    text-align:center; padding:16px 20px 20px; font-size:10px; color:#93a2b5;
+    line-height:1.7;
+  }
+  .footer b { color:#5a6b80; }
+
+  /* دکمه شناور */
+  .fab {
+    position:sticky; bottom:16px; margin:0 auto; width:fit-content;
+    background:#25d366; color:#fff; border:none; padding:12px 22px;
+    border-radius:30px; font-weight:700; font-size:12px; font-family:inherit;
+    box-shadow:0 8px 24px rgba(37,211,102,.45); cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">م</div>
+      <div>
+        <h1>مشاوراملاک</h1>
+        <p>خرید، فروش، رهن و اجاره </p>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-light">مشاهدهٔ املاک</button>
+      <button class="btn btn-outline">تماس مستقیم</button>
+    </div>
+  </header>
+
+  <div class="search">
+    <select><option>محله</option><option>مرکز شهر</option><option>شمال شهر</option></select>
+    <select><option>متراژ</option><option>زیر ۸۰</option><option>۸۰ تا ۱۲۰</option></select>
+    <select><option>بودجه</option><option>تا ۲ میلیارد</option><option>۲ تا ۵ میلیارد</option></select>
+  </div>
+
+  <div class="section-title">
+    <h2>آخرین املاک</h2>
+    <span>۱۲۰ ملک فعال</span>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="thumb a">🏢</div>
+      <div class="info">
+        <h3>آپارتمان ۸۵ متری، [محله]</h3>
+        <div class="meta">۲ خواب • طبقهٔ ۳ • آسانسور</div>
+        <div class="price">۳٫۲ میلیارد تومان</div>
+        <button class="card-cta">درخواست بازدید</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb b">🏡</div>
+      <div class="info">
+        <h3>ویلا ۲۰۰ متری، [محله]</h3>
+        <div class="meta">۳ خواب • حیاط • پارکینگ</div>
+        <div class="price">رهن ۵۰۰ / اجاره ۱۸ میلیون</div>
+        <button class="card-cta">درخواست بازدید</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb c">🏬</div>
+      <div class="info">
+        <h3>مغازه ۴۰ متری، [خیابان]</h3>
+        <div class="meta">بر اصلی • سند تک‌برگ</div>
+        <div class="price">۴٫۵ میلیارد تومان</div>
+        <button class="card-cta">درخواست بازدید</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="form-wrap">
+    <h3>📋 درخواست بازدید</h3>
+
+    <label>نام و نام خانوادگی</label>
+    <input type="text" placeholder="مثلاً علی رضایی">
+
+    <label>شمارهٔ تماس</label>
+    <input type="tel" placeholder="۰۹۱۲…">
+
+    <label>کدام ملک؟</label>
+    <select>
+      <option>آپارتمان ۸۵ متری، [محله]</option>
+      <option>ویلا ۲۰۰ متری، [محله]</option>
+      <option>مغازه ۴۰ متری، [خیابان]</option>
+    </select>
+
+    <button class="submit-btn">ارسال درخواست بازدید</button>
+  </div>
+
+  <button class="fab">💬 سفارش در واتساپ</button>
+
+  <div class="footer">
+    این یک <b>نمونهٔ ایده</b> است، نه سایت نهایی.<br>
+    ساخته‌شده توسط <b>محمد فراهانی09903776937</b> — نمونه کار
+  </div>
+
+</div>
+
+</body>
+</html>
